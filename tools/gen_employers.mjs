@@ -340,6 +340,11 @@ class SiteActions {
   }
 }
 
+// The runtime's action loader imports a module-level registerActions export.
+export function registerActions(actions) {
+  return SiteActions.registerActions(actions);
+}
+
 export { SiteActions };
 export default SiteActions;
 `;
@@ -396,6 +401,11 @@ class BridgeActions {
       execute: (args) => getJob(args.id),
     });
   }
+}
+
+// The runtime's action loader imports a module-level registerActions export.
+export function registerActions(actions) {
+  return BridgeActions.registerActions(actions);
 }
 
 export { BridgeActions };
@@ -534,10 +544,12 @@ main.wrap { padding: 24px 20px 40px; }
 .filters input, .filters select, .apply-form input, .apply-form select, .apply-form textarea { padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; min-width: 160px; }
 .btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; font: inherit; cursor: pointer; }
 .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
-.job-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.job-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
 .job-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: #fbfcfe; }
 .job-card h3 { margin: 0; font-size: 16px; }
-.job-card-head { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+.job-card-head { display: flex; justify-content: space-between; gap: 8px; align-items: start; flex-wrap: wrap; }
+.job-card-head h3 { flex: 1 1 160px; }
+.job-card .salary { white-space: normal; text-align: right; }
 .salary { color: var(--accent); font-weight: 600; white-space: nowrap; font-size: 13px; }
 .salary.big { font-size: 16px; white-space: normal; }
 .meta { color: var(--muted); font-size: 13px; }
@@ -550,7 +562,14 @@ main.wrap { padding: 24px 20px 40px; }
 .assistant { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
 .assistant-note { color: var(--muted); font-size: 13px; }
 .site-footer { padding: 20px; color: var(--muted); font-size: 13px; }
-.agent-links code { background: #eef3fa; padding: 1px 6px; border-radius: 6px; }
+.agent-links code { background: #eef3fa; padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .site-header { padding: 22px 14px; }
+  main.wrap { padding: 16px 12px 32px; }
+  .card, .assistant { padding: 14px; }
+  .filters label { flex: 1 1 100%; }
+  .filters input, .filters select, .apply-form input, .apply-form select, .apply-form textarea { min-width: 0; width: 100%; }
+}
 `;
 
 const indexHtml = (emp) => `<!DOCTYPE html>
@@ -560,6 +579,14 @@ const indexHtml = (emp) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${emp.brand} — Careers</title>
 <meta name="description" content="Open roles at ${emp.brand} (fictional demo employer). Search by city, salary and skills, or ask the assistant.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${emp.brand} — Careers">
+<meta property="og:description" content="${emp.tagline} at a fictional demo employer on the JobMesh agent network. Search roles or ask the assistant.">
+<meta property="og:url" content="https://smallbeau.github.io/jobmesh/${emp.slug}/">
+<meta property="og:image" content="https://smallbeau.github.io/jobmesh/screenshots/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assistant.css">
 <script type="module" src="app.js"></script>

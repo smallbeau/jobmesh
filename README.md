@@ -46,6 +46,11 @@ salaries in CNY K/month with approximate USD hints at ¥7.2 ≈ $1).
    discovery protocol (consent → manifest → exact match → definition →
    public job feed) with deterministic matching — no model required.
 
+Phase 2 (2026-12-03) browser-verified the full flow on a Pages-identical
+subpath: assistant boot on all four sites, mock-router chat completing the
+cross-site search with grounded employer results, the guided demo through
+comparison and draft, and a mobile layout pass with no horizontal overflow.
+
 ## Build and test
 
 ```shell
@@ -69,11 +74,27 @@ serves `Access-Control-Allow-Origin: *` for public artifacts). Peer network
 URLs follow the spec convention: the final path component is the network
 name, the preceding path is the site base that serves `agent-manifest.json`.
 
+## Screenshots
+
+Submission screenshots live in `screenshots/`:
+
+- `seeker-demo-results.png` — guided cross-site demo: ranked matches with
+  scores, salary bands, matching skills and gaps
+- `seeker-comparison.png` — side-by-side comparison with a recommendation
+- `seeker-draft.png` — generated application draft, confirmed before submit
+- `seeker-agent-chat.png` — the agent network running in the browser on the
+  keyless mock router (grounded employer results; BYOK upgrades reasoning)
+- `employer-ops.png` / `employer-chat.png` — an employer agent site and its
+  assistant
+- `mobile-seeker.png` — seeker hub on a phone viewport
+- `og.png` — social preview image (1200×630)
+
 ## Layout
 
-- `index.html` — landing page
+- `index.html` — landing page; `favicon.svg` — site icon
 - `seeker/` — seeker hub (UI, `match.js`, `app.js`, site actions, network)
 - `employer-*/` — employer sites (generated; edit `tools/employer-data.mjs`)
+- `screenshots/` — submission screenshots and the OG preview image
 - `tools/` — employer generator, profile builder, demo data
 - `tests/` — end-to-end local test
 - `*/runtime/` — official nsDeploy-derived browser runtime (Apache-2.0,

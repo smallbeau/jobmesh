@@ -52,5 +52,10 @@ class BridgeActions {
   }
 }
 
+// The runtime's action loader imports a module-level registerActions export.
+export function registerActions(actions) {
+  return BridgeActions.registerActions(actions);
+}
+
 export { BridgeActions };
 export default BridgeActions;

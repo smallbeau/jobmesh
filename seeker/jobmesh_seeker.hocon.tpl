@@ -86,11 +86,11 @@ How to work:
 {cruse_rules}
 """,
             "tools": [
-                "matcher",
-                "writer",
                 "__PEER_OPS_URL__",
                 "__PEER_AI_URL__",
-                "__PEER_IMPL_URL__"
+                "__PEER_IMPL_URL__",
+                "matcher",
+                "writer"
             ]
         },
         {

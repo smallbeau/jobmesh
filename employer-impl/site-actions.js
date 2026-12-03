@@ -80,5 +80,10 @@ class SiteActions {
   }
 }
 
+// The runtime's action loader imports a module-level registerActions export.
+export function registerActions(actions) {
+  return SiteActions.registerActions(actions);
+}
+
 export { SiteActions };
 export default SiteActions;

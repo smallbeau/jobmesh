@@ -86,11 +86,11 @@ How to work:
 {cruse_rules}
 """,
             "tools": [
-                "matcher",
-                "writer",
                 "https://smallbeau.github.io/jobmesh/employer-ops/ops_jobs",
                 "https://smallbeau.github.io/jobmesh/employer-ai/ai_jobs",
-                "https://smallbeau.github.io/jobmesh/employer-impl/impl_jobs"
+                "https://smallbeau.github.io/jobmesh/employer-impl/impl_jobs",
+                "matcher",
+                "writer"
             ]
         },
         {

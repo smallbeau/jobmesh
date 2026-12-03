@@ -74,7 +74,7 @@ export async function discoverPeer(peer, fetchImpl = fetch) {
     frontMan: entry.front_man,
     brand: manifest.brand,
     agents,
-    jobs: (feed.jobs || []).map((j) => ({ ...j, employer: manifest.brand, network: networkName, employerBase: base.href })),
+    jobs: (feed.jobs || []).map((j) => ({ ...j, employer: peer.label || manifest.brand, network: networkName, employerBase: base.href })),
   };
 }
 

@@ -28,7 +28,7 @@ input, select, textarea { padding: 9px 10px; border: 1px solid var(--line); bord
 .steps { list-style: none; padding: 0; margin: 14px 0 0; }
 .step { border-left: 3px solid var(--line); padding: 6px 10px; margin-bottom: 6px; font-size: 14px; background: #fbfcfe; }
 .step.ok { border-color: var(--ok); } .step.warn { border-color: var(--warn); }
-.job-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.job-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; }
 .job-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: #fbfcfe; }
 .job-card h3 { margin: 0; font-size: 16px; }
 .job-card-head { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
@@ -47,6 +47,16 @@ table.compare thead th { background: #eef3fa; }
 .how ol { line-height: 1.6; }
 .site-footer { padding: 20px; color: var(--muted); font-size: 13px; }
 code { background: #eef3fa; padding: 1px 6px; border-radius: 6px; font-size: 12px; }
+#compare-box { overflow-x: auto; }
+table.compare { min-width: 520px; }
+#peer-list code { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .hero { padding: 28px 14px 22px; }
+  .hero h1 { font-size: 26px; }
+  main.wrap { padding: 16px 12px 32px; }
+  .card, .assistant { padding: 14px; }
+  .mode-card { max-width: none; }
+}
 dialog#consent-dialog { border: 1px solid var(--line); border-radius: 12px; padding: 22px; max-width: 440px; }
 dialog#consent-dialog::backdrop { background: rgba(10, 25, 47, .45); }
 .dialog-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
