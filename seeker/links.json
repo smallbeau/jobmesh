@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "jobmesh_seeker": {
+      "ops_jobs": "https://smallbeau.github.io/jobmesh/employer-ops/ops_jobs",
+      "ai_jobs": "https://smallbeau.github.io/jobmesh/employer-ai/ai_jobs",
+      "impl_jobs": "https://smallbeau.github.io/jobmesh/employer-impl/impl_jobs"
+    }
+  }
+}

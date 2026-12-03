@@ -1,0 +1,81 @@
+{
+  "brand": "Employer B — AgentWorks (demo) Assistant",
+  "networks": [
+    {
+      "name": "ai_jobs",
+      "front_man": "ai_agent",
+      "hocon": "./ai_jobs.network.json",
+      "description": "Ask about open roles at Employer B — AgentWorks (demo), search by city, salary and skills, and submit a demo application.",
+      "tags": [
+        "agentified-website",
+        "jobmesh",
+        "jobs"
+      ],
+      "sample_queries": [
+        "What jobs are open in Leshan?",
+        "Show me roles paying at least 8K that need Linux or Docker.",
+        "Tell me about the AI Agent Engineer role.",
+        "Apply to the RAG Application Engineer job for me. I am Alex Demo, alex@example.com.",
+        "Can you guarantee me an interview next week?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://mock",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This employer site calls no partner sites. Other agent sites may run its network and use its shared public job reads after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "ai_jobs",
+    "front_man": "ai_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7c3aed"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "ai_jobs",
+        "front_man": "ai_agent",
+        "aliases": [
+          "ai_jobs",
+          "ai_agent"
+        ],
+        "url": "ai_jobs"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "search_jobs",
+      "get_job",
+      "apply_to_job"
+    ]
+  }
+}

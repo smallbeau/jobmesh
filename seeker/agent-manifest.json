@@ -1,0 +1,87 @@
+{
+  "actions": {
+    "agentTools": [
+      "get_profile",
+      "set_profile",
+      "compare_jobs",
+      "draft_application",
+      "submit_application"
+    ],
+    "bridge": "./bridge/action-bridge.html",
+    "module": "./site-actions.js",
+    "version": 1
+  },
+  "agent_mcp": {
+    "available": false,
+    "front_man": "seeker_agent",
+    "network": "jobmesh_seeker",
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "allowed_peers": [
+    "https://smallbeau.github.io",
+    "https://smallbeau.github.io",
+    "https://smallbeau.github.io"
+  ],
+  "brand": "JobMesh Seeker Assistant",
+  "deployment": {
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "mode": "static",
+    "public_mcp_facade": false,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "exports": [
+      {
+        "aliases": [
+          "jobmesh_seeker",
+          "seeker_agent"
+        ],
+        "front_man": "seeker_agent",
+        "network": "jobmesh_seeker",
+        "url": "jobmesh_seeker"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    },
+    "protocol": "nsdeploy-link/v1"
+  },
+  "llm_router": {
+    "base_url": "browser://mock",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "networks": [
+    {
+      "description": "Your personal job-search agent: discovers jobs across three employer agent sites, compares them against your profile, drafts applications, and submits only after you confirm.",
+      "front_man": "seeker_agent",
+      "hocon": "./jobmesh_seeker.network.json",
+      "name": "jobmesh_seeker",
+      "sample_queries": [
+        "Find operations jobs in Leshan paying at least 6K that use Linux or Docker.",
+        "Search all employers for AI roles with RAG or LLM skills.",
+        "Compare the best three matches for my profile.",
+        "Draft an application for the best-matching role.",
+        "Submit my application to the best match.",
+        "Can you guarantee I will get hired?"
+      ],
+      "tags": [
+        "agentified-website",
+        "jobmesh",
+        "jobs"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "deny_origins": [],
+    "mode": "closed",
+    "note": "Calls only the three JobMesh employer sites in allowed_peers, after the visitor agrees to each contact."
+  },
+  "theme": {
+    "primary": "#0f4c81"
+  }
+}

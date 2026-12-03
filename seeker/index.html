@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobMesh — your agent searches every employer site</title>
+<meta name="description" content="JobMesh is a cross-site job-search agent network: one personal agent discovers jobs across employer agent sites, compares them against your profile, and drafts applications.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="demo-badge">Prototype · fictional demo employers · Open Agentic Web Challenge</span>
+    <h1>JobMesh</h1>
+    <p>One personal agent, every employer site. JobMesh discovers jobs across independent employer agent sites, filters and ranks them against your profile, compares finalists side by side, and drafts applications — submitting only after you confirm. Your profile never leaves this browser.</p>
+    <div class="modes">
+      <div class="mode-card"><strong>Guided demo — no key needed</strong>Deterministic cross-site search over the employers' published agent artifacts. Start below.</div>
+      <div class="mode-card"><strong>Agent chat — keyless mock or your key</strong>The assistant runs the real agent network in your browser. It starts on a keyless mock router; add your own LLM key in AI model settings for full reasoning.</div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="grid-2">
+    <section class="card" aria-labelledby="profile-heading">
+      <h2 id="profile-heading">Your profile</h2>
+      <p class="meta">Saved in this tab only. Employer sites receive job-search filters, never your name or email.</p>
+      <form id="profile-form" class="profile">
+        <label>Name <input id="profile-name" type="text" autocomplete="name"></label>
+        <label>Email <input id="profile-email" type="email" autocomplete="email"></label>
+        <label>Target role <input id="profile-role" type="text"></label>
+        <label>Target city
+          <select id="profile-city">
+            <option>Leshan</option>
+            <option>Chengdu</option>
+            <option>Remote</option>
+          </select>
+        </label>
+        <label>Minimum salary (¥K/month) <input id="profile-salary" type="number" min="0" max="100"></label>
+        <label>Skills (comma separated) <input id="profile-skills" type="text"></label>
+        <label>Years of experience <input id="profile-years" type="number" min="0" max="50"></label>
+        <label>One-line summary <input id="profile-summary" type="text"></label>
+        <button type="submit" class="btn">Save profile</button>
+        <p id="profile-message" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="demo-heading">
+      <h2 id="demo-heading">Guided cross-site demo</h2>
+      <p class="meta">JobMesh asks your consent before contacting each employer origin, then follows the agentic-web discovery protocol: manifest → exact network match → network definition → public job feed.</p>
+      <form class="demo" onsubmit="return false">
+        <label>What are you looking for?
+          <input id="demo-request" type="text" value="Operations jobs in Leshan paying at least 6K with Linux or Docker">
+        </label>
+        <button type="button" id="demo-run" class="btn">Search across the mesh</button>
+      </form>
+      <h3>Employer agent sites</h3>
+      <ul id="peer-list"><li class="empty">Loading peer list…</li></ul>
+      <ul id="demo-log" class="steps" aria-live="polite"></ul>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="results-heading">
+    <h2 id="results-heading">Matches across the mesh</h2>
+    <div id="results" class="job-grid"></div>
+    <div id="compare-box"></div>
+  </section>
+
+  <section class="card" aria-labelledby="draft-heading">
+    <h2 id="draft-heading">Application draft</h2>
+    <div id="draft-box"></div>
+    <h3>My demo submissions</h3>
+    <div id="submissions"></div>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask your JobMesh agent</h2>
+    <p>Chat with the agent network running in your browser: it reads your profile, asks each employer agent for matching jobs (with your consent per site), ranks and compares them, and drafts applications.</p>
+    <p class="assistant-note">The chat starts on a keyless mock router so anyone can try it. For full reasoning, add your own provider key in AI model settings — the key stays in this browser and is sent only to the provider you choose, never to employer sites. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the guided demo above.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <section class="card how" aria-labelledby="how-heading">
+    <h2 id="how-heading">How JobMesh works</h2>
+    <ol>
+      <li><strong>Publish.</strong> Each employer site publishes <code>agent-manifest.json</code> and a resolved agent-network definition. The manifest names the network, its front agent, and where the definition lives.</li>
+      <li><strong>Discover with consent.</strong> Your agent derives the employer's site base from its network URL, asks your consent for that origin, fetches the manifest, requires an exact network-name match, then fetches and validates the network definition.</li>
+      <li><strong>Run locally.</strong> The employer's hiring agent runs in <em>your</em> browser on <em>your</em> inference settings. Your API key is never sent to employer sites, and your private profile fields are never forwarded — only the job-search request crosses.</li>
+      <li><strong>Compare and draft.</strong> A matcher agent ranks jobs against your profile; a writer agent drafts the application. Writes sit behind your confirmation, and completing an application happens on the employer's own page.</li>
+    </ol>
+    <p class="meta">Built on the Worldwide Agentic Web MVP profile: portable Neuro SAN agent networks, browser execution, pluggable BYOK inference, CORS-public artifacts. Employers: <a href="../employer-ops/">CloudOps</a> · <a href="../employer-ai/">AgentWorks</a> · <a href="../employer-impl/">HealthIT Systems</a> (all fictional demo employers).</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>JobMesh is a prototype for the Open Agentic Web Challenge. All employers and postings are fictional demo data; demo submissions are recorded in your browser tab only. Salaries in CNY per month with approximate USD hints (¥7.2 ≈ $1).</p>
+    <p><a href="../">JobMesh home</a> · <a href="agent-manifest.json">Seeker agent manifest</a></p>
+  </div>
+</footer>
+
+<dialog id="consent-dialog" aria-labelledby="consent-title">
+  <h3 id="consent-title">Contact an employer site?</h3>
+  <p id="consent-text"></p>
+  <div class="dialog-actions">
+    <button type="button" id="consent-decline" class="btn ghost">Don't contact</button>
+    <button type="button" id="consent-allow" class="btn">Allow contact</button>
+  </div>
+</dialog>
+</body>
+</html>

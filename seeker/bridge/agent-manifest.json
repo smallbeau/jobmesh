@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "jobmesh_seeker"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

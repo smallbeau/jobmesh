@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "impl_jobs",
+      "front_man": "impl_agent",
+      "aliases": [
+        "impl_jobs",
+        "impl_agent"
+      ],
+      "url": "impl_jobs"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

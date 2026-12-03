@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "ai_jobs",
+      "front_man": "ai_agent",
+      "aliases": [
+        "ai_jobs",
+        "ai_agent"
+      ],
+      "url": "ai_jobs"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

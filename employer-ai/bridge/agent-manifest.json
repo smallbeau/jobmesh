@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "ai_jobs"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

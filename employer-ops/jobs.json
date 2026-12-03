@@ -1,0 +1,146 @@
+{
+  "employer": "Employer A — CloudOps (demo)",
+  "network": "ops_jobs",
+  "demo": true,
+  "jobs": [
+    {
+      "id": "ops-sre-leshan",
+      "title": "Site Reliability Engineer",
+      "city": "Leshan",
+      "salaryMinK": 8,
+      "salaryMaxK": 12,
+      "skills": [
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "Monitoring",
+        "Python"
+      ],
+      "experienceYears": 3,
+      "type": "Full-time",
+      "posted": "2026-11-28",
+      "summary": "Keep production services reliable: SLOs, incident response, capacity and automation.",
+      "responsibilities": [
+        "Own service reliability and on-call rotations",
+        "Automate deploys and recovery with scripts and IaC",
+        "Run post-incident reviews and error-budget tracking"
+      ],
+      "requirements": [
+        "3+ years operating Linux production systems",
+        "Hands-on Docker and Kubernetes",
+        "Scripting in Python or Bash"
+      ]
+    },
+    {
+      "id": "ops-linux-leshan",
+      "title": "Linux Operations Engineer",
+      "city": "Leshan",
+      "salaryMinK": 5,
+      "salaryMaxK": 8,
+      "skills": [
+        "Linux",
+        "MySQL",
+        "Docker",
+        "Nginx",
+        "Shell"
+      ],
+      "experienceYears": 2,
+      "type": "Full-time",
+      "posted": "2026-11-25",
+      "summary": "Day-to-day operations for customer systems: patching, backups, monitoring and troubleshooting.",
+      "responsibilities": [
+        "Operate Linux servers and MySQL databases",
+        "Handle tickets, backups and routine maintenance",
+        "Write runbooks for repeat issues"
+      ],
+      "requirements": [
+        "2+ years Linux administration",
+        "Familiar with MySQL and Nginx",
+        "Clear written incident notes"
+      ]
+    },
+    {
+      "id": "ops-k8s-chengdu",
+      "title": "Kubernetes Platform Engineer",
+      "city": "Chengdu",
+      "salaryMinK": 15,
+      "salaryMaxK": 22,
+      "skills": [
+        "Kubernetes",
+        "Go",
+        "Docker",
+        "CI/CD",
+        "Terraform"
+      ],
+      "experienceYears": 4,
+      "type": "Full-time",
+      "posted": "2026-11-30",
+      "summary": "Build the internal container platform used by product teams across the company.",
+      "responsibilities": [
+        "Design multi-cluster Kubernetes platform services",
+        "Build golden-path CI/CD templates",
+        "Improve platform observability and cost controls"
+      ],
+      "requirements": [
+        "4+ years platform or SRE work",
+        "Deep Kubernetes and Go experience",
+        "Terraform in production"
+      ]
+    },
+    {
+      "id": "ops-support-leshan",
+      "title": "IT Support Specialist",
+      "city": "Leshan",
+      "salaryMinK": 4,
+      "salaryMaxK": 6,
+      "skills": [
+        "Windows",
+        "Networking",
+        "Linux",
+        "Troubleshooting"
+      ],
+      "experienceYears": 1,
+      "type": "Full-time",
+      "posted": "2026-11-20",
+      "summary": "First-line support for office and customer-site IT: devices, accounts and network basics.",
+      "responsibilities": [
+        "Resolve hardware, account and network tickets",
+        "Image and maintain workstations",
+        "Escalate with clear diagnostics"
+      ],
+      "requirements": [
+        "1+ year IT support",
+        "Basic networking and Linux",
+        "Patient customer communication"
+      ]
+    },
+    {
+      "id": "ops-dba-chengdu",
+      "title": "Database Operations Engineer",
+      "city": "Chengdu",
+      "salaryMinK": 10,
+      "salaryMaxK": 15,
+      "skills": [
+        "MySQL",
+        "Oracle",
+        "Linux",
+        "Backup",
+        "SQL"
+      ],
+      "experienceYears": 3,
+      "type": "Full-time",
+      "posted": "2026-11-27",
+      "summary": "Operate MySQL and Oracle fleets: availability, backups, performance and upgrades.",
+      "responsibilities": [
+        "Own backup, recovery and upgrade runbooks",
+        "Tune slow queries with application teams",
+        "Monitor replication and capacity"
+      ],
+      "requirements": [
+        "3+ years database operations",
+        "MySQL and Oracle in production",
+        "Solid SQL and Linux skills"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employer C — HealthIT Systems (demo) — Careers</title>
+<meta name="description" content="Open roles at Employer C — HealthIT Systems (demo) (fictional demo employer). Search by city, salary and skills, or ask the assistant.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <span class="demo-badge">Fictional demo employer · JobMesh prototype</span>
+    <h1>Employer C — HealthIT Systems (demo)</h1>
+    <p>Software implementation and delivery roles. Search roles below, or ask the assistant — other agent sites can call this site's hiring agent too.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card" aria-labelledby="about-heading">
+    <h2 id="about-heading">About</h2>
+    <p id="employer-about"></p>
+    <p class="agent-links">Agent-ready: this site publishes an agent network at <code>impl_jobs</code> — see <a href="agent-manifest.json">agent-manifest.json</a>. The <a href="../seeker/">JobMesh seeker hub</a> can discover these jobs from its own page.</p>
+  </section>
+
+  <section class="card" aria-labelledby="jobs-heading">
+    <h2 id="jobs-heading">Open roles</h2>
+    <form id="filter-form" class="filters">
+      <label>City <select id="filter-city"></select></label>
+      <label>Minimum salary (¥K/month) <input id="filter-salary" type="number" min="0" max="100" placeholder="e.g. 8"></label>
+      <label>Skills (comma separated) <input id="filter-skill" type="text" placeholder="Linux, Docker"></label>
+      <button type="submit" class="btn">Search</button>
+      <button type="button" id="filter-reset" class="btn ghost">Reset</button>
+    </form>
+    <p id="job-count" class="meta"></p>
+    <div id="job-list" class="job-grid"></div>
+  </section>
+
+  <section class="card" aria-labelledby="detail-heading">
+    <h2 id="detail-heading">Role details</h2>
+    <div id="job-detail"><p class="empty">Choose “View details” on a role to read responsibilities and requirements.</p></div>
+  </section>
+
+  <section class="card" aria-labelledby="apply-heading">
+    <h2 id="apply-heading">Apply (demo)</h2>
+    <p class="meta">Demo applications are recorded in this browser tab only. No data is sent to a server and no real hiring happens.</p>
+    <form id="apply-form" class="apply-form">
+      <label>Role <select id="apply-job"></select></label>
+      <label>Your name <input id="apply-name" type="text" autocomplete="name" placeholder="Alex Demo"></label>
+      <label>Your email <input id="apply-email" type="email" autocomplete="email" placeholder="alex@example.com"></label>
+      <label>Cover note (optional) <textarea id="apply-note" rows="4" placeholder="Why this role fits you…"></textarea></label>
+      <button type="submit" class="btn">Submit demo application</button>
+      <p id="apply-message" class="message" role="status"></p>
+    </form>
+    <h3>My demo applications</h3>
+    <div id="my-applications"></div>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask HealthIT</h2>
+    <p>Ask about open roles, filter by city, salary and skills, or apply — the assistant uses this page's own job data and asks you to confirm before submitting anything.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Employer C — HealthIT Systems (demo) is a fictional demo employer in the JobMesh prototype for the Open Agentic Web Challenge. Job data is illustrative. Salaries in CNY per month with approximate USD hints (¥7.2 ≈ $1).</p>
+    <p><a href="../">JobMesh home</a> · <a href="../seeker/">Seeker hub</a> · <a href="agent-manifest.json">Agent manifest</a></p>
+  </div>
+</footer>
+</body>
+</html>

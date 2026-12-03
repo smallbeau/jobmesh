@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "jobmesh_seeker",
+        "seeker_agent"
+      ],
+      "front_man": "seeker_agent",
+      "network": "jobmesh_seeker",
+      "url": "jobmesh_seeker"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

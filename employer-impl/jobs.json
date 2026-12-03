@@ -1,0 +1,144 @@
+{
+  "employer": "Employer C — HealthIT Systems (demo)",
+  "network": "impl_jobs",
+  "demo": true,
+  "jobs": [
+    {
+      "id": "impl-engineer-leshan",
+      "title": "Software Implementation Engineer",
+      "city": "Leshan",
+      "salaryMinK": 6,
+      "salaryMaxK": 9,
+      "skills": [
+        "SQL Server",
+        "Linux",
+        "Implementation",
+        "Training",
+        "Support"
+      ],
+      "experienceYears": 2,
+      "type": "Full-time",
+      "posted": "2026-11-28",
+      "summary": "Implement hospital software on site: installation, data migration, training and go-live support.",
+      "responsibilities": [
+        "Install and configure systems at customer sites",
+        "Migrate and validate customer data",
+        "Train users and support go-live"
+      ],
+      "requirements": [
+        "2+ years implementation or support",
+        "SQL Server and Linux basics",
+        "Willing to travel within Sichuan"
+      ]
+    },
+    {
+      "id": "impl-consultant-chengdu",
+      "title": "Healthcare IT Implementation Consultant",
+      "city": "Chengdu",
+      "salaryMinK": 9,
+      "salaryMaxK": 14,
+      "skills": [
+        "Healthcare IT",
+        "Implementation",
+        "SQL",
+        "Project Delivery"
+      ],
+      "experienceYears": 4,
+      "type": "Full-time",
+      "posted": "2026-11-30",
+      "summary": "Lead implementation projects for hospital clients: requirements, rollout plans and acceptance.",
+      "responsibilities": [
+        "Run requirements and rollout workshops",
+        "Own project plans and acceptance testing",
+        "Coordinate with product and support teams"
+      ],
+      "requirements": [
+        "4+ years healthcare-IT delivery",
+        "Strong SQL and process analysis",
+        "Client-facing communication"
+      ]
+    },
+    {
+      "id": "impl-support-leshan",
+      "title": "Technical Support Engineer",
+      "city": "Leshan",
+      "salaryMinK": 5,
+      "salaryMaxK": 8,
+      "skills": [
+        "Support",
+        "SQL",
+        "Linux",
+        "Troubleshooting"
+      ],
+      "experienceYears": 2,
+      "type": "Full-time",
+      "posted": "2026-11-23",
+      "summary": "Second-line support for hospital systems: diagnose data and integration issues, keep SLAs.",
+      "responsibilities": [
+        "Diagnose application and data issues",
+        "Write SQL fixes with review",
+        "Document root causes for product"
+      ],
+      "requirements": [
+        "2+ years technical support",
+        "Confident SQL debugging",
+        "Calm under incident pressure"
+      ]
+    },
+    {
+      "id": "impl-deploy-chengdu",
+      "title": "Deployment Engineer",
+      "city": "Chengdu",
+      "salaryMinK": 8,
+      "salaryMaxK": 12,
+      "skills": [
+        "Docker",
+        "Linux",
+        "CI/CD",
+        "Oracle",
+        "Scripting"
+      ],
+      "experienceYears": 3,
+      "type": "Full-time",
+      "posted": "2026-11-27",
+      "summary": "Automate deployment of hospital systems across on-prem and cloud environments.",
+      "responsibilities": [
+        "Build deployment pipelines and installers",
+        "Standardize environment checks",
+        "Support release weekends"
+      ],
+      "requirements": [
+        "3+ years deployment or ops work",
+        "Docker and CI/CD experience",
+        "Scripting in Bash or Python"
+      ]
+    },
+    {
+      "id": "impl-cs-remote",
+      "title": "Customer Success Engineer",
+      "city": "Remote",
+      "salaryMinK": 7,
+      "salaryMaxK": 10,
+      "skills": [
+        "Customer Success",
+        "Healthcare IT",
+        "Training",
+        "APIs"
+      ],
+      "experienceYears": 2,
+      "type": "Remote",
+      "posted": "2026-11-22",
+      "summary": "Help hospital customers adopt new modules: onboarding, training and health checks.",
+      "responsibilities": [
+        "Run onboarding and training sessions",
+        "Track adoption and open issues",
+        "Feed customer needs to product"
+      ],
+      "requirements": [
+        "2+ years customer-facing tech roles",
+        "Healthcare-IT familiarity",
+        "Clear training delivery"
+      ]
+    }
+  ]
+}

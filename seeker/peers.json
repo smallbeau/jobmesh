@@ -1,0 +1,20 @@
+{
+  "profile": "prod",
+  "peers": [
+    {
+      "label": "Employer A — CloudOps (demo)",
+      "network": "ops_jobs",
+      "networkUrl": "https://smallbeau.github.io/jobmesh/employer-ops/ops_jobs"
+    },
+    {
+      "label": "Employer B — AgentWorks (demo)",
+      "network": "ai_jobs",
+      "networkUrl": "https://smallbeau.github.io/jobmesh/employer-ai/ai_jobs"
+    },
+    {
+      "label": "Employer C — HealthIT Systems (demo)",
+      "network": "impl_jobs",
+      "networkUrl": "https://smallbeau.github.io/jobmesh/employer-impl/impl_jobs"
+    }
+  ]
+}
